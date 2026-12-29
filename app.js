@@ -1,6 +1,10 @@
+const dns = require("dns");
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+require("dotenv").config();
 const express = require("express");
 const app = express();
-const port=8080;
+const port = process.env.PORT || 8080;
 const mongoose=require("mongoose");
 const  Food = require("./models/food.js");
 const path = require("path");
@@ -13,8 +17,7 @@ const user = require("./models/user.js");
 const session = require("express-session");
 const {islogin}=require("./middleware/islogin.js");
 const isAdmin = require("./middleware/isAdmin.js");
-const mongo_url = "mongodb://127.0.0.1:27017/Hostel";
-
+const mongo_url = process.env.MONGO_URL;
 async function main() {
     await mongoose.connect(mongo_url);
     console.log("Connection successful");  
@@ -63,9 +66,7 @@ app.use((req, res, next) => {
     next();
 });
 
-app.get("/",(req,res)=>{
-    res.send("server working")
-});
+
 
 //signup get route
 app.get("/signup",(req,res)=>{
@@ -246,13 +247,13 @@ app.post("/reviews", async (req, res) => {
     }
 });
 //delete route
-app.delete("/reviews/:id",async (req, res) => {
+app.delete("/reviews/:id",islogin,async (req, res) => {
     let { id } = req.params;
 
       let delitem = await Review.findByIdAndDelete(id);
       console.log(delitem);
     res.redirect("/reviews");
 });
-app.listen(port,()=>{
-    console.log("app is listing on port")
+app.listen(port, "0.0.0.0", () => {
+    console.log(`MessMate running on port ${port}`);
 });

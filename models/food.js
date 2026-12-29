@@ -4,6 +4,7 @@ const Schema = mongoose.Schema;
 const foodSchema = new Schema({
     menu: String,
     description: String,
+    foodename:String,
     image: {
         filename: String,
         url: {
