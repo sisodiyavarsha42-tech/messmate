@@ -50,7 +50,7 @@ app.use(session({
     }
 }));
 
-// FLASH AND PASSPORT CONFIGURATION
+
 
 
 app.use(passport.initialize());
@@ -84,14 +84,19 @@ app.get("/login",(req,res)=>{
     res.render("Auth/login.ejs")
 });
 //login post route
-app.post("/login",passport.authenticate(
-    "local",{failureRedirect:"/login",
-        failureFlash:true,
-    }),
-    async(req,res)=>{
-        res.redirect("/");
+app.post("/login", passport.authenticate("local", {
+    failureRedirect: "/login"
+}), (req, res) => {
+
+    console.log("Logged in user:", req.user);
+    console.log("User role:", req.user.role);
+
+    if (req.user.role === "admin") {
+        return res.redirect("/admin");
     }
-)
+
+    res.redirect("/");
+});
 //logout route
 app.get("/logout",(req,res,next)=>{
   req.logout((err)=>{
