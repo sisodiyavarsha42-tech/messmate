@@ -77,7 +77,7 @@ app.post("/signup",async(req,res)=>{
     let{username,email,password}=req.body;
     const newuser=new user({  username,email,role: "student"})
     const registereduser=await user.register(newuser,password);
-         res.redirect("/home");
+         res.redirect("/");
 });
 //login get route
 app.get("/login",(req,res)=>{
@@ -89,7 +89,7 @@ app.post("/login",passport.authenticate(
         failureFlash:true,
     }),
     async(req,res)=>{
-        res.redirect("/home");
+        res.redirect("/");
     }
 )
 //logout route
@@ -98,7 +98,7 @@ app.get("/logout",(req,res,next)=>{
     if(err){
         return next(err);
     }
-    res.redirect("/home");
+    res.redirect("/");
   })
 });
 //Admin route
@@ -198,10 +198,10 @@ app.delete("/admin/foods/:id", isAdmin, async (req, res) => {
         res.status(500).send("Unable to delete meal");
     }
 });
-app.get("/home",async(req,res)=>{
+app.get("/", async (req, res) => {
     const allfoods = await Food.find({});
-     res.render("index.ejs", { allfoods });
-})
+    res.render("index.ejs", { allfoods });
+});
 app.get("/about", islogin,(req, res) => {
     res.render("about.ejs");
 });
